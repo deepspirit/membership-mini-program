@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会员管理</title>
+    <style id="theme-vars">
+:root {
+  /* Brand Primary */
+  --color-primary: #0EA5E9;
+  --color-primary-hover: #0284C7;
+  --color-primary-light: #E0F2FE;
+  --color-primary-lighter: #F0F9FF;
+  --color-primary-text: #0369A1;
+
+  /* Neutrals */
+  --color-bg: #F8FAFC;
+  --color-bg-secondary: #F1F5F9;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #94A3B8;
+  --color-text-inverse: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+  --color-divider: #E2E8F0;
+
+  /* State Colors */
+  --state-success: #10B981;
+  --state-success-light: #D1FAE5;
+  --state-warning: #F59E0B;
+  --state-warning-light: #FEF3C7;
+  --state-error: #EF4444;
+  --state-error-light: #FEE2E2;
+  --state-info: #0EA5E9;
+  --state-info-light: #E0F2FE;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadow */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-elevated: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-float: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", monospace;
+
+  /* Type Scale (mobile-optimized) */
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+
+  /* Line Heights */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-primary: var(--color-primary);
+    --color-border: var(--color-border);
+  }
+  @layer base {
+    body { background: var(--color-surface); color: var(--color-text-primary); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    
+    
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+
+<!-- Top Custom Navigation Bar -->
+<div class="wx-shell-top-nav">
+  <div class="wx-shell-status-bar"></div>
+  <div class="wx-shell-nav-bar">
+    <span class="wx-shell-nav-title">会员管理</span>
+  </div>
+</div>
+<div class="w-[87px] h-8 flex items-center justify-end bg-white rounded-full border border-[var(--color-border)] fixed top-7 right-2 z-50">
+  <span class="flex items-center px-2" aria-label="更多">
+    <svg class="w-4 h-4 text-[var(--color-text-tertiary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+  </span>
+  <span class="w-px h-4 bg-[var(--color-border)]"></span>
+  <span class="flex items-center px-2" aria-label="关闭">
+    <svg class="w-4 h-4 text-[var(--color-text-tertiary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+  </span>
+</div>
+
+<!-- Scrollable Page Content Area -->
+<div class="wx-shell-page-content">
+
+  <!-- Search Bar -->
+  <div class="member-search-bar">
+    <div class="member-search-wrapper">
+      <svg class="member-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input class="member-search-input" type="text" placeholder="搜索会员姓名/手机号" />
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs no-scrollbar">
+    <button class="filter-tab active">全部</button>
+    <button class="filter-tab">储值卡</button>
+    <button class="filter-tab">次卡</button>
+    <button class="filter-tab">期限卡</button>
+  </div>
+
+  <!-- Member List -->
+  <div class="member-list">
+
+    <!-- Member 1: 张明 -->
+    <div class="member-card" data-dom-id="link-member-detail">
+      <div class="member-avatar">张</div>
+      <div class="member-info">
+        <div class="member-name-row">
+          <span class="member-name">张明</span>
+          <span class="member-card-type">储值卡</span>
+        </div>
+        <div class="member-phone">138****6789</div>
+      </div>
+      <div class="member-metric">
+        <div class="member-metric-value">¥2,350</div>
+        <div class="member-metric-label">余额</div>
+      </div>
+    </div>
+
+    <!-- Member 2: 李晓 -->
+    <div class="member-card" data-dom-id="link-member-detail">
+      <div class="member-avatar">李</div>
+      <div class="member-info">
+        <div class="member-name-row">
+          <span class="member-name">李晓</span>
+          <span class="member-card-type">次卡(30次)</span>
+        </div>
+        <div class="member-phone">139****1234</div>
+        <div class="member-progress">
+          <div class="member-progress-bar" style="width: 60%;"></div>
+        </div>
+      </div>
+      <div class="member-metric">
+        <div class="member-metric-value">剩余18次</div>
+        <div class="member-metric-label">可用次数</div>
+      </div>
+    </div>
+
+    <!-- Member 3: 王芳 -->
+    <div class="member-card" data-dom-id="link-member-detail">
+      <div class="member-avatar">王</div>
+      <div class="member-info">
+        <div class="member-name-row">
+          <span class="member-name">王芳</span>
+          <span class="member-card-type">期限卡</span>
+        </div>
+        <div class="member-phone">137****5678</div>
+      </div>
+      <div class="member-metric">
+        <div class="member-metric-value">2026.12.31</div>
+        <div class="member-metric-label">到期日</div>
+      </div>
+    </div>
+
+    <!-- Member 4: 赵静 -->
+    <div class="member-card" data-dom-id="link-member-detail">
+      <div class="member-avatar">赵</div>
+      <div class="member-info">
+        <div class="member-name-row">
+          <span class="member-name">赵静</span>
+          <span class="member-card-type">储值卡</span>
+        </div>
+        <div class="member-phone">136****9012</div>
+      </div>
+      <div class="member-metric">
+        <div class="member-metric-value">¥800</div>
+        <div class="member-metric-label">余额</div>
+      </div>
+    </div>
+
+    <!-- Member 5: 陈刚 -->
+    <div class="member-card" data-dom-id="link-member-detail">
+      <div class="member-avatar">陈</div>
+      <div class="member-info">
+        <div class="member-name-row">
+          <span class="member-name">陈刚</span>
+          <span class="member-card-type">次卡(20次)</span>
+        </div>
+        <div class="member-phone">135****3456</div>
+        <div class="member-progress">
+          <div class="member-progress-bar" style="width: 25%;"></div>
+        </div>
+      </div>
+      <div class="member-metric">
+        <div class="member-metric-value">剩余5次</div>
+        <div class="member-metric-label">可用次数</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Fixed Add Member Button -->
+<div class="add-member-btn-wrapper">
+  <button class="add-member-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+    添加会员
+  </button>
+</div>
+
+<!-- Bottom Tab Bar -->
+<div class="wx-shell-bottom-tab">
+  <!-- Tab: Home -->
+  <div class="wx-shell-tab-item" data-nav-key="home" data-tab="home">
+    <span class="wx-shell-tab-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V10.5z"/>
+        <path d="M9 21V12h6v9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </span>
+    <span class="wx-shell-tab-label">首页</span>
+  </div>
+
+  <!-- Tab: Members (active) -->
+  <div class="wx-shell-tab-item active" data-nav-key="members" data-tab="members">
+    <span class="wx-shell-tab-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3z"/>
+        <path d="M8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3z"/>
+        <path d="M20 17c0-2.21-3.58-4-8-4s-8 1.79-8 4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M16 17c0-1.66-1.79-3-4-3s-4 1.34-4 3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </span>
+    <span class="wx-shell-tab-label">会员</span>
+  </div>
+
+  <!-- Tab: Cashier -->
+  <div class="wx-shell-tab-item" data-nav-key="cashier" data-tab="cashier">
+    <span class="wx-shell-tab-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="4" width="18" height="14" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M7 22h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M12 18v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M7 10l3 3 4-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="wx-shell-tab-label">收银</span>
+  </div>
+
+  <!-- Tab: Profile -->
+  <div class="wx-shell-tab-item" data-nav-key="profile" data-tab="profile">
+    <span class="wx-shell-tab-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M20 21c0-3.31-3.58-6-8-6s-8 2.69-8 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="wx-shell-tab-label">我的</span>
+  </div>
+</div>
+
+    </main>
+    <script>lucide.createIcons();</script>
+<style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+<style>
+      /* Page-specific styles for member list */
+      .wx-shell-top-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: 88px;
+        background: var(--color-surface);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .wx-shell-status-bar {
+        height: 44px;
+        width: 100%;
+      }
+
+      .wx-shell-nav-bar {
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 16px;
+        position: relative;
+      }
+
+      .wx-shell-nav-title {
+        font-size: var(--text-lg);
+        font-weight: var(--font-semibold);
+        color: var(--color-text-primary);
+        line-height: var(--leading-tight);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
+        max-width: calc(100% - 100px);
+      }
+
+      .wx-shell-capsule {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-full);
+        padding: 2px 3px;
+        height: 28px;
+      }
+
+      .wx-shell-capsule-dots {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 1px solid var(--color-text-tertiary);
+        background: var(--color-surface);
+      }
+
+      .wx-shell-capsule-line {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        border: 1px solid var(--color-text-tertiary);
+        background: var(--color-surface);
+      }
+
+      .wx-shell-bottom-tab {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: 50px;
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      .wx-shell-tab-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        flex: 1;
+        height: 100%;
+        cursor: pointer;
+        transition: color 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .wx-shell-tab-item.active .wx-shell-tab-icon {
+        color: var(--color-primary);
+      }
+
+      .wx-shell-tab-item.active .wx-shell-tab-label {
+        color: var(--color-primary);
+        font-weight: var(--font-medium);
+      }
+
+      .wx-shell-tab-item:not(.active) .wx-shell-tab-icon {
+        color: var(--color-text-tertiary);
+      }
+
+      .wx-shell-tab-item:not(.active) .wx-shell-tab-label {
+        color: var(--color-text-tertiary);
+      }
+
+      .wx-shell-tab-icon {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: color 0.15s ease;
+      }
+
+      .wx-shell-tab-icon svg {
+        width: 22px;
+        height: 22px;
+        fill: currentColor;
+      }
+
+      .wx-shell-tab-label {
+        font-size: var(--text-xs);
+        line-height: 1;
+        transition: color 0.15s ease;
+      }
+
+      .wx-shell-page-content {
+        min-height: 100vh;
+        background: var(--color-bg);
+        padding-top: 88px;
+        padding-bottom: 60px;
+        box-sizing: border-box;
+      }
+
+      /* Member list page specific */
+      .member-search-bar {
+        position: sticky;
+        top: 88px;
+        z-index: 50;
+        padding: 12px 16px 8px;
+        background: var(--color-bg);
+      }
+
+      .member-search-input {
+        width: 100%;
+        height: 36px;
+        background: var(--color-bg-secondary);
+        border: none;
+        border-radius: var(--radius-full);
+        padding: 0 16px 0 40px;
+        font-size: var(--text-sm);
+        color: var(--color-text-primary);
+        outline: none;
+        box-sizing: border-box;
+      }
+
+      .member-search-input::placeholder {
+        color: var(--color-text-tertiary);
+      }
+
+      .member-search-wrapper {
+        position: relative;
+      }
+
+      .member-search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--color-text-tertiary);
+        width: 18px;
+        height: 18px;
+      }
+
+      .filter-tabs {
+        display: flex;
+        gap: 4px;
+        padding: 4px 16px 12px;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .filter-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-tab {
+        font-size: var(--text-sm);
+        padding: 8px 16px;
+        color: var(--color-text-secondary);
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        flex-shrink: 0;
+        transition: color 0.15s ease;
+      }
+
+      .filter-tab.active {
+        color: var(--color-primary);
+        font-weight: var(--font-medium);
+      }
+
+      .filter-tab.active::after {
+        content: '';
+        position: absolute;
+        bottom: 2px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 2px;
+        background: var(--color-primary);
+        border-radius: 1px;
+      }
+
+      .member-list {
+        padding: 0 16px 100px;
+      }
+
+      .member-card {
+        display: flex;
+        align-items: center;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--color-border-light);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        gap: 12px;
+      }
+
+      .member-card:last-child {
+        border-bottom: none;
+      }
+
+      .member-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--color-primary-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: var(--text-base);
+        font-weight: var(--font-semibold);
+        color: var(--color-primary-text);
+        flex-shrink: 0;
+      }
+
+      .member-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .member-name-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+
+      .member-name {
+        font-size: var(--text-base);
+        font-weight: var(--font-semibold);
+        color: var(--color-text-primary);
+        line-height: var(--leading-tight);
+      }
+
+      .member-card-type {
+        display: inline-flex;
+        align-items: center;
+        font-size: var(--text-xs);
+        padding: 2px 8px;
+        border-radius: var(--radius-full);
+        background: var(--color-primary-light);
+        color: var(--color-primary-text);
+        line-height: 1.4;
+        flex-shrink: 0;
+      }
+
+      .member-phone {
+        font-size: var(--text-sm);
+        color: var(--color-text-secondary);
+        line-height: var(--leading-normal);
+      }
+
+      .member-metric {
+        text-align: right;
+        flex-shrink: 0;
+      }
+
+      .member-metric-value {
+        font-size: var(--text-base);
+        font-weight: var(--font-semibold);
+        color: var(--color-primary);
+        line-height: var(--leading-tight);
+      }
+
+      .member-metric-label {
+        font-size: var(--text-xs);
+        color: var(--color-text-tertiary);
+        line-height: var(--leading-normal);
+      }
+
+      .member-progress {
+        margin-top: 6px;
+        height: 4px;
+        background: var(--color-bg-secondary);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      .member-progress-bar {
+        height: 100%;
+        border-radius: 2px;
+        background: var(--color-primary);
+        transition: width 0.3s ease;
+      }
+
+      .add-member-btn-wrapper {
+        position: fixed;
+        bottom: 50px;
+        left: 0;
+        right: 0;
+        z-index: 90;
+        padding: 8px 16px;
+        background: linear-gradient(to top, var(--color-bg) 60%, transparent);
+        pointer-events: none;
+      }
+
+      .add-member-btn {
+        pointer-events: auto;
+        width: 100%;
+        height: 44px;
+        background: var(--color-primary);
+        color: var(--color-text-inverse);
+        border: none;
+        border-radius: var(--radius-full);
+        font-size: var(--text-base);
+        font-weight: var(--font-medium);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: background 0.15s ease;
+        box-shadow: var(--shadow-elevated);
+      }
+
+      .add-member-btn:active {
+        background: var(--color-primary-hover);
+      }
+    </style>
+</body>
+</html>

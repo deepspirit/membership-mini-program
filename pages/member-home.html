@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会员首页</title>
+    <style id="theme-vars">
+:root {
+  /* Brand Primary */
+  --color-primary: #0EA5E9;
+  --color-primary-hover: #0284C7;
+  --color-primary-light: #E0F2FE;
+  --color-primary-lighter: #F0F9FF;
+  --color-primary-text: #0369A1;
+
+  /* Neutrals */
+  --color-bg: #F8FAFC;
+  --color-bg-secondary: #F1F5F9;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #94A3B8;
+  --color-text-inverse: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+  --color-divider: #E2E8F0;
+
+  /* State Colors */
+  --state-success: #10B981;
+  --state-success-light: #D1FAE5;
+  --state-warning: #F59E0B;
+  --state-warning-light: #FEF3C7;
+  --state-error: #EF4444;
+  --state-error-light: #FEE2E2;
+  --state-info: #0EA5E9;
+  --state-info-light: #E0F2FE;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadow */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-elevated: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-float: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", monospace;
+
+  /* Type Scale (mobile-optimized) */
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+
+  /* Line Heights */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-primary: var(--color-primary);
+    --color-border: var(--color-border);
+  }
+  @layer base {
+    body { background: var(--color-surface); color: var(--color-text-primary); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+
+<!-- ============================================
+     member-shell.html — Shared Member-Side Shell Fragment
+     WeChat Mini-Program Membership System (Consumer View)
+     Use as a partial; compose into full member-facing pages.
+     ============================================ -->
+
+<!-- Top Custom Navigation Bar -->
+<div class="wx-shell-top-nav" style="position:fixed;top:0;left:0;right:0;z-index:100;height:88px;background:var(--color-surface);display:flex;flex-direction:column">
+  <div style="height:44px;width:100%"></div>
+  <div style="height:44px;display:flex;align-items:center;justify-content:center;padding:0 16px;position:relative">
+    <span style="font-size:var(--text-lg);font-weight:var(--font-semibold);color:var(--color-text-primary);line-height:var(--leading-tight);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;max-width:calc(100% - 100px)">清美游泳馆</span>
+  </div>
+</div>
+<div class="w-[87px] h-8 flex items-center justify-end bg-white rounded-full border border-[var(--color-border)] fixed top-7 right-2 z-50">
+  <span class="flex items-center px-2" aria-label="更多">
+    <svg class="w-4 h-4 text-[var(--color-text-tertiary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+  </span>
+  <span class="w-px h-4 bg-[var(--color-border)]"></span>
+  <span class="flex items-center px-2" aria-label="关闭">
+    <svg class="w-4 h-4 text-[var(--color-text-tertiary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+  </span>
+</div>
+
+<!-- Scrollable Page Content Area -->
+<div class="wx-shell-page-content" style="min-height:100vh;background:var(--color-bg);padding-top:88px;padding-bottom:60px;box-sizing:border-box">
+
+  <!-- ==================== SECTION 1: Welcome Header ==================== -->
+  <div style="margin:0 16px;border-radius:var(--radius-lg);padding:20px 16px;background:linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <div style="font-size:var(--text-lg);font-weight:var(--font-bold);color:var(--color-text-inverse);line-height:var(--leading-tight)">下午好，张明</div>
+      <div style="font-size:var(--text-sm);color:rgba(255,255,255,0.7);margin-top:4px">VIP会员 · 已坚持健身 86 天</div>
+    </div>
+    <button style="display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(255,255,255,0.2);border-radius:var(--radius-md);padding:8px 12px;border:none;cursor:pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/>
+        <rect x="14" y="14" width="7" height="7" rx="1"/>
+      </svg>
+      <span style="font-size:var(--text-xs);color:var(--color-text-inverse)">出示会员码</span>
+    </button>
+  </div>
+
+  <!-- ==================== SECTION 2: My Card Preview ==================== -->
+  <div style="margin:12px 16px 0;background:var(--color-surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);overflow:hidden;cursor:pointer" data-dom-id="link-my-cards">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px">
+      <span style="font-size:var(--text-base);font-weight:var(--font-semibold);color:var(--color-text-primary)">我的卡券</span>
+      <span style="font-size:var(--text-sm);color:var(--color-text-tertiary)">查看全部 &gt;</span>
+    </div>
+    <div style="padding:0 16px 16px;overflow-x:auto;display:flex;gap:12px" class="no-scrollbar">
+      <!-- Card 1: Stored Value Card -->
+      <div style="min-width:280px;border-radius:var(--radius-lg);background:linear-gradient(135deg, var(--color-primary-light), var(--color-surface));padding:20px 16px;box-shadow:var(--shadow-elevated);position:relative;overflow:hidden">
+        <div style="position:absolute;top:-30px;right:-20px;width:100px;height:100px;border-radius:50%;background:rgba(14,165,233,0.08)"></div>
+        <div style="position:absolute;bottom:-40px;right:40px;width:80px;height:80px;border-radius:50%;background:rgba(14,165,233,0.06)"></div>
+        <div style="font-size:var(--text-sm);color:var(--color-text-secondary);margin-bottom:8px">畅游储值卡</div>
+        <div style="font-size:var(--text-3xl);font-weight:var(--font-bold);color:var(--color-primary);line-height:var(--leading-tight);letter-spacing:-0.5px">¥2,350.00</div>
+        <div style="font-size:var(--text-xs);color:var(--color-text-tertiary);margin-top:10px;padding-top:10px;border-top:1px solid var(--color-border-light)">长期有效</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 3: Quick Actions ==================== -->
+  <div style="margin:12px 16px 0;display:flex;justify-content:space-around;background:var(--color-surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:20px 8px">
+    <!-- Action 1: 在线充值 -->
+    <a href="#" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;cursor:pointer">
+      <div style="width:48px;height:48px;border-radius:50%;background:var(--color-primary-light);display:flex;align-items:center;justify-content:center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12V7H5a2 2 0 010-4h14v4"/>
+          <path d="M3 5v14a2 2 0 002 2h16v-5"/>
+          <path d="M18 12a2 2 0 000 4h4v-4z"/>
+        </svg>
+      </div>
+      <span style="font-size:var(--text-xs);color:var(--color-text-secondary)">在线充值</span>
+    </a>
+    <!-- Action 2: 消费记录 -->
+    <a href="#" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;cursor:pointer" data-dom-id="link-history">
+      <div style="width:48px;height:48px;border-radius:50%;background:var(--color-primary-light);display:flex;align-items:center;justify-content:center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+          <path d="M16 8h-6a2 2 0 100 4h4a2 2 0 110 4H8"/>
+          <path d="M12 17.5V18"/>
+        </svg>
+      </div>
+      <span style="font-size:var(--text-xs);color:var(--color-text-secondary)">消费记录</span>
+    </a>
+    <!-- Action 3: 个人中心 -->
+    <a href="#" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;cursor:pointer" data-dom-id="link-profile">
+      <div style="width:48px;height:48px;border-radius:50%;background:var(--color-primary-light);display:flex;align-items:center;justify-content:center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12.22 2h-.44a2 2 0 00-2 2v.18a2 2 0 01-1 1.73l-.43.25a2 2 0 01-2 0l-.15-.08a2 2 0 00-2.73.73l-.22.38a2 2 0 00.73 2.73l.15.1a2 2 0 011 1.72v.51a2 2 0 01-1 1.74l-.15.09a2 2 0 00-.73 2.73l.22.38a2 2 0 002.73.73l.15-.08a2 2 0 012 0l.43.25a2 2 0 011 1.73V20a2 2 0 002 2h.44a2 2 0 002-2v-.18a2 2 0 011-1.73l.43-.25a2 2 0 012 0l.15.08a2 2 0 002.73-.73l.22-.39a2 2 0 00-.73-2.73l-.15-.08a2 2 0 01-1-1.74v-.5a2 2 0 011-1.74l.15-.09a2 2 0 00.73-2.73l-.22-.38a2 2 0 00-2.73-.73l-.15.08a2 2 0 01-2 0l-.43-.25a2 2 0 01-1-1.73V4a2 2 0 00-2-2z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </div>
+      <span style="font-size:var(--text-xs);color:var(--color-text-secondary)">个人中心</span>
+    </a>
+  </div>
+
+  <!-- ==================== SECTION 4: Recent Records ==================== -->
+  <div style="margin:12px 16px 0;background:var(--color-surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);overflow:hidden">
+    <div style="padding:14px 16px 10px;font-size:var(--text-base);font-weight:var(--font-semibold);color:var(--color-text-primary)">最近消费</div>
+
+    <!-- Record 1: Swimming -->
+    <div style="display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--color-border-light)">
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--color-primary);flex-shrink:0;margin-right:12px"></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:var(--text-sm);color:var(--color-text-primary);font-weight:var(--font-medium)">游泳</div>
+        <div style="font-size:var(--text-xs);color:var(--color-text-tertiary);margin-top:2px">今天 14:30</div>
+      </div>
+      <div style="font-size:var(--text-sm);font-weight:var(--font-semibold);color:var(--color-text-primary);white-space:nowrap">-¥60</div>
+    </div>
+
+    <!-- Record 2: Top-up -->
+    <div style="display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--color-border-light)">
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--state-success);flex-shrink:0;margin-right:12px"></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:var(--text-sm);color:var(--color-text-primary);font-weight:var(--font-medium)">储值充值</div>
+        <div style="font-size:var(--text-xs);color:var(--color-text-tertiary);margin-top:2px">昨天 10:00</div>
+      </div>
+      <div style="font-size:var(--text-sm);font-weight:var(--font-semibold);color:var(--state-success);white-space:nowrap">+¥500</div>
+    </div>
+
+    <!-- Record 3: Yoga -->
+    <div style="display:flex;align-items:center;padding:12px 16px">
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--color-primary);flex-shrink:0;margin-right:12px"></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:var(--text-sm);color:var(--color-text-primary);font-weight:var(--font-medium)">瑜伽课</div>
+        <div style="font-size:var(--text-xs);color:var(--color-text-tertiary);margin-top:2px">06-28</div>
+      </div>
+      <div style="font-size:var(--text-sm);font-weight:var(--font-semibold);color:var(--color-text-primary);white-space:nowrap">-¥80</div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 5: Store Info Bar ==================== -->
+  <div style="margin:12px 16px 0;background:var(--color-surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:14px 16px;display:flex;align-items:flex-start;gap:10px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px">
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0Z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </svg>
+    <div>
+      <div style="font-size:var(--text-sm);color:var(--color-text-primary);font-weight:var(--font-medium)">清美游泳馆 · 南山区科技园路88号</div>
+      <div style="font-size:var(--text-xs);color:var(--color-text-tertiary);margin-top:3px">营业时间 09:00-22:00</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bottom Tab Bar (3 tabs for member/consumer view) -->
+<div class="wx-shell-bottom-tab" style="position:fixed;bottom:0;left:0;right:0;z-index:100;height:50px;background:var(--color-surface);border-top:1px solid var(--color-border);display:flex;align-items:center;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom, 0px)">
+  <!-- Tab: Home (ACTIVE) -->
+  <div class="wx-shell-tab-item active" data-nav-key="home" data-tab="home" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1;height:100%;cursor:pointer;-webkit-tap-highlight-color:transparent">
+    <span style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--color-primary)">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V10.5z"/>
+        <path d="M9 21V12h6v9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </span>
+    <span style="font-size:var(--text-xs);line-height:1;color:var(--color-primary);font-weight:var(--font-medium)">首页</span>
+  </div>
+
+  <!-- Tab: Cards (Card Wallet) -->
+  <div class="wx-shell-tab-item" data-nav-key="cards" data-tab="cards" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1;height:100%;cursor:pointer;-webkit-tap-highlight-color:transparent">
+    <span style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--color-text-tertiary)">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor">
+        <rect x="2" y="4" width="20" height="16" rx="2" ry="2"/>
+        <path d="M2 10h20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M6 14h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M6 17h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span style="font-size:var(--text-xs);line-height:1;color:var(--color-text-tertiary)">卡包</span>
+  </div>
+
+  <!-- Tab: Profile -->
+  <div class="wx-shell-tab-item" data-nav-key="profile" data-tab="profile" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1;height:100%;cursor:pointer;-webkit-tap-highlight-color:transparent">
+    <span style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--color-text-tertiary)">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor">
+        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M20 21c0-3.31-3.58-6-8-6s-8 2.69-8 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span style="font-size:var(--text-xs);line-height:1;color:var(--color-text-tertiary)">我的</span>
+  </div>
+</div>
+
+    </main>
+    <style>
+      /* Shell-scoped styles (supplements Tailwind + brand CSS) */
+      .wx-shell-top-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: 88px;
+        background: var(--color-surface);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .wx-shell-bottom-tab {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: 50px;
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      .wx-shell-tab-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        flex: 1;
+        height: 100%;
+        cursor: pointer;
+        transition: color 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .wx-shell-tab-item.active .wx-shell-tab-icon {
+        color: var(--color-primary);
+      }
+
+      .wx-shell-tab-item.active .wx-shell-tab-label {
+        color: var(--color-primary);
+        font-weight: var(--font-medium);
+      }
+
+      .wx-shell-tab-item:not(.active) .wx-shell-tab-icon {
+        color: var(--color-text-tertiary);
+      }
+
+      .wx-shell-tab-item:not(.active) .wx-shell-tab-label {
+        color: var(--color-text-tertiary);
+      }
+
+      .wx-shell-tab-icon {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: color 0.15s ease;
+      }
+
+      .wx-shell-tab-icon svg {
+        width: 22px;
+        height: 22px;
+        fill: currentColor;
+      }
+
+      .wx-shell-tab-label {
+        font-size: var(--text-xs);
+        line-height: 1;
+        transition: color 0.15s ease;
+      }
+
+      .wx-shell-page-content {
+        min-height: 100vh;
+        background: var(--color-bg);
+        padding-top: 88px;
+        padding-bottom: 60px;
+        box-sizing: border-box;
+      }
+    </style>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

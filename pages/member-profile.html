@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心</title>
+    <style id="theme-vars">
+:root {
+  /* Brand Primary */
+  --color-primary: #0EA5E9;
+  --color-primary-hover: #0284C7;
+  --color-primary-light: #E0F2FE;
+  --color-primary-lighter: #F0F9FF;
+  --color-primary-text: #0369A1;
+
+  /* Neutrals */
+  --color-bg: #F8FAFC;
+  --color-bg-secondary: #F1F5F9;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #94A3B8;
+  --color-text-inverse: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+  --color-divider: #E2E8F0;
+
+  /* State Colors */
+  --state-success: #10B981;
+  --state-success-light: #D1FAE5;
+  --state-warning: #F59E0B;
+  --state-warning-light: #FEF3C7;
+  --state-error: #EF4444;
+  --state-error-light: #FEE2E2;
+  --state-info: #0EA5E9;
+  --state-info-light: #E0F2FE;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadow */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-elevated: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-float: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", monospace;
+
+  /* Type Scale (mobile-optimized) */
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+
+  /* Line Heights */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-primary: var(--color-primary);
+    --color-border: var(--color-border);
+  }
+  @layer base {
+    body { background: var(--color-surface); color: var(--color-text-primary); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+
+<!-- Top Custom Navigation Bar -->
+<div class="wx-shell-top-nav">
+  <div class="wx-shell-status-bar"></div>
+  <div class="wx-shell-nav-bar">
+    <span class="wx-shell-nav-title">个人中心</span>
+  </div>
+</div>
+<div class="w-[87px] h-8 flex items-center justify-end bg-white rounded-full border border-[var(--color-border)] fixed top-7 right-2 z-50">
+  <span class="flex items-center px-2" aria-label="更多">
+    <svg class="w-4 h-4 text-[var(--color-text-tertiary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+  </span>
+  <span class="w-px h-4 bg-[var(--color-border)]"></span>
+  <span class="flex items-center px-2" aria-label="关闭">
+    <svg class="w-4 h-4 text-[var(--color-text-tertiary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+  </span>
+</div>
+
+<!-- Scrollable Page Content Area -->
+<div class="wx-shell-page-content">
+
+  <!-- Section 1: Profile Card (gradient header) -->
+  <div class="relative overflow-hidden" style="background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));">
+    <div class="px-4 pt-6 pb-8 flex flex-col items-center">
+      <!-- Avatar -->
+      <div class="w-[72px] h-[72px] rounded-full flex items-center justify-center text-[var(--color-primary-text)] font-bold" style="width:72px;height:72px;font-size:28px;background:var(--color-primary-light);color:var(--color-primary-text);">
+        张
+      </div>
+      <!-- Name + VIP badge -->
+      <div class="flex items-center gap-2 mt-3">
+        <span class="text-white font-bold" style="font-size:var(--text-xl);color:var(--color-text-inverse);">张明</span>
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold" style="background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff;font-size:10px;">
+          VIP会员
+        </span>
+      </div>
+      <!-- Phone -->
+      <p class="mt-1" style="color:rgba(255,255,255,0.7);font-size:var(--text-sm);">138****6789</p>
+    </div>
+    <!-- Decorative curved bottom edge -->
+    <div class="absolute bottom-0 left-0 right-0" style="background:var(--color-bg);">
+      <svg viewBox="0 0 375 20" preserveAspectRatio="none" style="display:block;width:100%;height:20px;">
+        <path d="M0 20 L0 8 Q187.5 0 375 8 L375 20 Z" fill="var(--color-primary)" />
+        <path d="M0 20 L0 8 Q187.5 0 375 8 L375 20 Z" fill="url(#profileGrad)" />
+        <defs>
+          <linearGradient id="profileGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--color-primary)" />
+            <stop offset="100%" stop-color="var(--color-primary-hover)" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Section 2: Member Stats (3-column grid) -->
+  <div class="px-4 mt-1">
+    <div class="grid grid-cols-3 gap-3 bg-white rounded-xl p-4" style="box-shadow:var(--shadow-card);">
+      <!-- Stat: Points -->
+      <div class="flex flex-col items-center">
+        <span class="font-bold" style="font-size:var(--text-lg);color:var(--color-text-primary);">1,280</span>
+        <span class="mt-1" style="font-size:var(--text-xs);color:var(--color-text-secondary);">我的积分</span>
+      </div>
+      <!-- Stat: Total Spend -->
+      <div class="flex flex-col items-center" style="border-left:1px solid var(--color-border);border-right:1px solid var(--color-border);">
+        <span class="font-bold" style="font-size:var(--text-lg);color:var(--color-text-primary);">¥8,650</span>
+        <span class="mt-1" style="font-size:var(--text-xs);color:var(--color-text-secondary);">消费总额</span>
+      </div>
+      <!-- Stat: Membership Days -->
+      <div class="flex flex-col items-center">
+        <span class="font-bold" style="font-size:var(--text-lg);color:var(--color-text-primary);">472天</span>
+        <span class="mt-1" style="font-size:var(--text-xs);color:var(--color-text-secondary);">会员天数</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Menu List -->
+  <div class="px-4 mt-3">
+    <div class="bg-white rounded-xl overflow-hidden" style="box-shadow:var(--shadow-card);">
+      <!-- Row: 我的卡券 -->
+      <div class="flex items-center px-4" style="height:56px;">
+        <div class="flex items-center gap-3 flex-1">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:var(--color-primary-light);">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <path d="M2 10h20"/>
+            </svg>
+          </div>
+          <span style="font-size:var(--text-base);color:var(--color-text-primary);">我的卡券</span>
+        </div>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div style="height:1px;background:var(--color-divider);margin-left:56px;"></div>
+      <!-- Row: 消费记录 -->
+      <div class="flex items-center px-4" style="height:56px;">
+        <div class="flex items-center gap-3 flex-1">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:#D1FAE5;">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <span style="font-size:var(--text-base);color:var(--color-text-primary);">消费记录</span>
+        </div>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div style="height:1px;background:var(--color-divider);margin-left:56px;"></div>
+      <!-- Row: 积分兑换 -->
+      <div class="flex items-center px-4" style="height:56px;">
+        <div class="flex items-center gap-3 flex-1">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:#FEF3C7;">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="7"/>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+            </svg>
+          </div>
+          <span style="font-size:var(--text-base);color:var(--color-text-primary);">积分兑换</span>
+        </div>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div style="height:1px;background:var(--color-divider);margin-left:56px;"></div>
+      <!-- Row: 我的优惠券 (with red dot badge "2") -->
+      <div class="flex items-center px-4" style="height:56px;">
+        <div class="flex items-center gap-3 flex-1">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:#FEE2E2;">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+              <line x1="7" y1="7" x2="7.01" y2="7"/>
+            </svg>
+          </div>
+          <span style="font-size:var(--text-base);color:var(--color-text-primary);">我的优惠券</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center rounded-full text-white font-bold" style="width:18px;height:18px;font-size:10px;background:var(--state-error);">2</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Settings List -->
+  <div class="px-4 mt-3 mb-4">
+    <div class="bg-white rounded-xl overflow-hidden" style="box-shadow:var(--shadow-card);">
+      <!-- Row: 消息通知 (toggle ON) -->
+      <div class="flex items-center px-4" style="height:56px;">
+        <div class="flex items-center gap-3 flex-1">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:var(--color-primary-light);">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </div>
+          <span style="font-size:var(--text-base);color:var(--color-text-primary);">消息通知</span>
+        </div>
+        <!-- Toggle Switch (ON) -->
+        <label class="relative inline-block" style="width:44px;height:24px;cursor:pointer;">
+          <input type="checkbox" checked style="opacity:0;width:0;height:0;">
+          <span class="block rounded-full transition-colors duration-200" style="width:44px;height:24px;background:var(--color-primary);position:relative;">
+            <span class="block absolute rounded-full bg-white" style="width:20px;height:20px;top:2px;left:22px;transition:left 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.15);"></span>
+          </span>
+        </label>
+      </div>
+      <div style="height:1px;background:var(--color-divider);margin-left:56px;"></div>
+      <!-- Row: 个人信息 -->
+      <div class="flex items-center px-4" style="height:56px;">
+        <div class="flex items-center gap-3 flex-1">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:var(--color-primary-light);">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <span style="font-size:var(--text-base);color:var(--color-text-primary);">个人信息</span>
+        </div>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div style="height:1px;background:var(--color-divider);margin-left:56px;"></div>
+      <!-- Row: 帮助中心 -->
+      <div class="flex items-center px-4" style="height:56px;">
+        <div class="flex items-center gap-3 flex-1">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:var(--color-primary-lighter);">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#0369A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <span style="font-size:var(--text-base);color:var(--color-text-primary);">帮助中心</span>
+        </div>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div style="height:1px;background:var(--color-divider);margin-left:56px;"></div>
+      <!-- Row: 关于我们 -->
+      <div class="flex items-center px-4" style="height:56px;">
+        <div class="flex items-center gap-3 flex-1">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:var(--color-bg-secondary);">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+          </div>
+          <span style="font-size:var(--text-base);color:var(--color-text-primary);">关于我们</span>
+        </div>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div style="height:1px;background:var(--color-divider);"></div>
+      <!-- Row: 退出登录 -->
+      <div class="flex items-center justify-center" style="height:56px;">
+        <span style="font-size:var(--text-base);color:var(--state-error);font-weight:var(--font-medium);">退出登录</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bottom Tab Bar (3 tabs for member/consumer view) -->
+<div class="wx-shell-bottom-tab">
+  <!-- Tab: Home -->
+  <div class="wx-shell-tab-item" data-nav-key="home" data-tab="home">
+    <span class="wx-shell-tab-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V10.5z"/>
+        <path d="M9 21V12h6v9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </span>
+    <span class="wx-shell-tab-label">首页</span>
+  </div>
+
+  <!-- Tab: Cards (Card Wallet) -->
+  <div class="wx-shell-tab-item" data-nav-key="cards" data-tab="cards">
+    <span class="wx-shell-tab-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="4" width="20" height="16" rx="2" ry="2"/>
+        <path d="M2 10h20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M6 14h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M6 17h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="wx-shell-tab-label">卡包</span>
+  </div>
+
+  <!-- Tab: Profile (active) -->
+  <div class="wx-shell-tab-item active" data-nav-key="profile" data-tab="profile">
+    <span class="wx-shell-tab-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M20 21c0-3.31-3.58-6-8-6s-8 2.69-8 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="wx-shell-tab-label">我的</span>
+  </div>
+</div>
+
+    </main>
+
+    <style>
+      /* Shell-scoped styles (supplements Tailwind + brand CSS) */
+      .wx-shell-top-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: 88px;
+        background: var(--color-surface);
+        display: flex;
+        flex-direction: column;
+      }
+      .wx-shell-status-bar {
+        height: 44px;
+        width: 100%;
+      }
+      .wx-shell-nav-bar {
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 16px;
+        position: relative;
+      }
+      .wx-shell-nav-title {
+        font-size: var(--text-lg);
+        font-weight: var(--font-semibold);
+        color: var(--color-text-primary);
+        line-height: var(--leading-tight);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
+        max-width: calc(100% - 100px);
+      }
+      .wx-shell-bottom-tab {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: 50px;
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .wx-shell-tab-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        flex: 1;
+        height: 100%;
+        cursor: pointer;
+        transition: color 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .wx-shell-tab-item.active .wx-shell-tab-icon {
+        color: var(--color-primary);
+      }
+      .wx-shell-tab-item.active .wx-shell-tab-label {
+        color: var(--color-primary);
+        font-weight: var(--font-medium);
+      }
+      .wx-shell-tab-item:not(.active) .wx-shell-tab-icon {
+        color: var(--color-text-tertiary);
+      }
+      .wx-shell-tab-item:not(.active) .wx-shell-tab-label {
+        color: var(--color-text-tertiary);
+      }
+      .wx-shell-tab-icon {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: color 0.15s ease;
+      }
+      .wx-shell-tab-icon svg {
+        width: 22px;
+        height: 22px;
+        fill: currentColor;
+      }
+      .wx-shell-tab-label {
+        font-size: var(--text-xs);
+        line-height: 1;
+        transition: color 0.15s ease;
+      }
+      .wx-shell-page-content {
+        min-height: 100vh;
+        background: var(--color-bg);
+        padding-top: 88px;
+        padding-bottom: 60px;
+        box-sizing: border-box;
+      }
+    </style>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

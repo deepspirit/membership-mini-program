@@ -1,0 +1,257 @@
+{
+  "data": [
+    {
+      "id": "page-home",
+      "title": "首页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1782821400000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/home.html",
+        "interactions": [
+          {
+            "domId": "cta-members",
+            "targetPageId": "page-member-list",
+            "transitionLabel": "查看会员"
+          },
+          {
+            "domId": "shortcut-cashier",
+            "targetPageId": "page-cashier",
+            "hideEdge": true,
+            "transitionLabel": "快速收银"
+          },
+          {
+            "domId": "shortcut-checkin",
+            "targetPageId": "page-check-in",
+            "hideEdge": true,
+            "transitionLabel": "扫码签到"
+          },
+          {
+            "domId": "shortcut-cards",
+            "targetPageId": "page-card-manage",
+            "hideEdge": true,
+            "transitionLabel": "卡管理"
+          },
+          {
+            "domId": "shortcut-settings",
+            "targetPageId": "page-store-settings",
+            "hideEdge": true,
+            "transitionLabel": "店铺设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-member-list",
+      "title": "会员管理",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1782821400000,
+      "canvasData": {
+        "x": 420,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/member-list.html",
+        "interactions": [
+          {
+            "domId": "link-member-detail",
+            "targetPageId": "page-member-detail",
+            "transitionLabel": "查看详情"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-member-detail",
+      "title": "会员详情",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1782821400000,
+      "canvasData": {
+        "x": 840,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/member-detail.html",
+        "interactions": [
+          {
+            "domId": "link-recharge",
+            "targetPageId": "page-cashier",
+            "transitionLabel": "去充值"
+          },
+          {
+            "domId": "back-list",
+            "targetPageId": "page-member-list",
+            "hideEdge": true,
+            "transitionLabel": "返回列表"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-cashier",
+      "title": "收银台",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1782821400000,
+      "canvasData": {
+        "x": 1260,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/cashier.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-check-in",
+      "title": "扫码签到",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1782821400000,
+      "canvasData": {
+        "x": 0,
+        "y": 2653,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/check-in.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-card-manage",
+      "title": "会员卡管理",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1782821400000,
+      "canvasData": {
+        "x": 420,
+        "y": 2653,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/card-manage.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-store-settings",
+      "title": "店铺设置",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1782821400000,
+      "canvasData": {
+        "x": 840,
+        "y": 2653,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/store-settings.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-member-home",
+      "title": "会员首页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1782828000000,
+      "canvasData": {
+        "x": 0,
+        "y": 750,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/member-home.html",
+        "interactions": [
+          {
+            "domId": "link-my-cards",
+            "targetPageId": "page-member-cards",
+            "transitionLabel": "我的卡券"
+          },
+          {
+            "domId": "link-history",
+            "targetPageId": "page-member-history",
+            "transitionLabel": "消费记录"
+          },
+          {
+            "domId": "link-profile",
+            "targetPageId": "page-member-profile",
+            "transitionLabel": "个人中心"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-member-cards",
+      "title": "我的卡券",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1782828000000,
+      "canvasData": {
+        "x": 420,
+        "y": 750,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/member-cards.html",
+        "interactions": [
+          {
+            "domId": "link-recharge-cards",
+            "targetPageId": "page-member-home",
+            "hideEdge": true,
+            "transitionLabel": "去充值"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-member-history",
+      "title": "消费记录",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1782828000000,
+      "canvasData": {
+        "x": 420,
+        "y": 1413,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/member-history.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-member-profile",
+      "title": "个人中心",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1782828000000,
+      "canvasData": {
+        "x": 420,
+        "y": 2006,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/member-profile.html",
+        "interactions": []
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "mobile",
+    "projectName": "会员管理系统小程序",
+    "designLibrary": null
+  }
+}

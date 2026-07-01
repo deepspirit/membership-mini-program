@@ -1,0 +1,224 @@
+<!-- ============================================
+     project-shell.html — Shared Page Shell Fragment
+     WeChat Mini-Program Membership Management System
+     Use as a partial; compose into full pages.
+     ============================================ -->
+
+<style>
+  /* Shell-scoped styles (supplements Tailwind + brand CSS) */
+  .wx-shell-top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: 88px;
+    background: var(--color-surface);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wx-shell-status-bar {
+    height: 44px;
+    width: 100%;
+  }
+
+  .wx-shell-nav-bar {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    position: relative;
+  }
+
+  .wx-shell-nav-title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    color: var(--color-text-primary);
+    line-height: var(--leading-tight);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    max-width: calc(100% - 100px);
+  }
+
+  .wx-shell-capsule {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    padding: 2px 3px;
+    height: 28px;
+  }
+
+  .wx-shell-capsule-dots {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid var(--color-text-tertiary);
+    background: var(--color-surface);
+  }
+
+  .wx-shell-capsule-line {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1px solid var(--color-text-tertiary);
+    background: var(--color-surface);
+  }
+
+  .wx-shell-bottom-tab {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: 50px;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .wx-shell-tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    flex: 1;
+    height: 100%;
+    cursor: pointer;
+    transition: color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .wx-shell-tab-item.active .wx-shell-tab-icon {
+    color: var(--color-primary);
+  }
+
+  .wx-shell-tab-item.active .wx-shell-tab-label {
+    color: var(--color-primary);
+    font-weight: var(--font-medium);
+  }
+
+  .wx-shell-tab-item:not(.active) .wx-shell-tab-icon {
+    color: var(--color-text-tertiary);
+  }
+
+  .wx-shell-tab-item:not(.active) .wx-shell-tab-label {
+    color: var(--color-text-tertiary);
+  }
+
+  .wx-shell-tab-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease;
+  }
+
+  .wx-shell-tab-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+
+  .wx-shell-tab-label {
+    font-size: var(--text-xs);
+    line-height: 1;
+    transition: color 0.15s ease;
+  }
+
+  .wx-shell-page-content {
+    min-height: 100vh;
+    background: var(--color-bg);
+    padding-top: 88px;
+    padding-bottom: 60px;
+    box-sizing: border-box;
+  }
+</style>
+
+<!-- Top Custom Navigation Bar -->
+<div class="wx-shell-top-nav">
+  <div class="wx-shell-status-bar"></div>
+  <div class="wx-shell-nav-bar">
+    <span class="wx-shell-nav-title"><!-- SLOT: pageTitle --></span>
+  </div>
+</div>
+<div class="w-[87px] h-8 flex items-center justify-end bg-white rounded-full border border-[var(--color-border)] fixed top-7 right-2 z-50">
+  <span class="flex items-center px-2" aria-label="更多">
+    <svg class="w-4 h-4 text-[var(--color-text-tertiary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+  </span>
+  <span class="w-px h-4 bg-[var(--color-border)]"></span>
+  <span class="flex items-center px-2" aria-label="关闭">
+    <svg class="w-4 h-4 text-[var(--color-text-tertiary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+  </span>
+</div>
+
+<!-- Scrollable Page Content Area -->
+<div class="wx-shell-page-content">
+  <!-- SLOT: pageContent -->
+</div>
+
+<!-- Bottom Tab Bar -->
+<div class="wx-shell-bottom-tab">
+  <!-- Tab: Home -->
+  <div class="wx-shell-tab-item" data-nav-key="home" data-tab="home">
+    <span class="wx-shell-tab-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V10.5z"/>
+        <path d="M9 21V12h6v9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </span>
+    <span class="wx-shell-tab-label">首页</span>
+  </div>
+
+  <!-- Tab: Members -->
+  <div class="wx-shell-tab-item" data-nav-key="members" data-tab="members">
+    <span class="wx-shell-tab-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3z"/>
+        <path d="M8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3z"/>
+        <path d="M20 17c0-2.21-3.58-4-8-4s-8 1.79-8 4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M16 17c0-1.66-1.79-3-4-3s-4 1.34-4 3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </span>
+    <span class="wx-shell-tab-label">会员</span>
+  </div>
+
+  <!-- Tab: Cashier -->
+  <div class="wx-shell-tab-item" data-nav-key="cashier" data-tab="cashier">
+    <span class="wx-shell-tab-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="4" width="18" height="14" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M7 22h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M12 18v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M7 10l3 3 4-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="wx-shell-tab-label">收银</span>
+  </div>
+
+  <!-- Tab: Profile -->
+  <div class="wx-shell-tab-item" data-nav-key="profile" data-tab="profile">
+    <span class="wx-shell-tab-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M20 21c0-3.31-3.58-6-8-6s-8 2.69-8 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="wx-shell-tab-label">我的</span>
+  </div>
+</div>

@@ -1,0 +1,91 @@
+{
+  "root": {
+    "nodeId": "gen-project-shell",
+    "kind": "project-shell",
+    "pageIds": ["page-home", "page-member-list", "page-member-detail", "page-cashier", "page-check-in", "page-card-manage", "page-store-settings"],
+    "output": "partials/project-shell.html",
+    "sharedRegions": ["weixin-top-nav", "bottom-tab-bar", "page-wrapper"],
+    "privateRegions": [],
+    "mutableSlots": ["pageTitle", "activeTab"],
+    "status": "planned",
+    "children": [
+      {
+        "nodeId": "gen-page-home",
+        "kind": "page-leaf",
+        "pageIds": ["page-home"],
+        "output": "pages/home.html",
+        "sharedRegions": [],
+        "privateRegions": ["dashboard stats cards", "quick action grid", "recent activities"],
+        "mutableSlots": ["pageTitle", "activeTab"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-member-list",
+        "kind": "page-leaf",
+        "pageIds": ["page-member-list"],
+        "output": "pages/member-list.html",
+        "sharedRegions": [],
+        "privateRegions": ["search bar", "filter tabs", "member list items"],
+        "mutableSlots": ["pageTitle", "activeTab"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-member-detail",
+        "kind": "page-leaf",
+        "pageIds": ["page-member-detail"],
+        "output": "pages/member-detail.html",
+        "sharedRegions": [],
+        "privateRegions": ["member profile header", "card info section", "transaction history", "action buttons"],
+        "mutableSlots": ["pageTitle", "activeTab"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-cashier",
+        "kind": "page-leaf",
+        "pageIds": ["page-cashier"],
+        "output": "pages/cashier.html",
+        "sharedRegions": [],
+        "privateRegions": ["cashier mode selector", "amount input", "payment confirmation"],
+        "mutableSlots": ["pageTitle", "activeTab"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-check-in",
+        "kind": "page-leaf",
+        "pageIds": ["page-check-in"],
+        "output": "pages/check-in.html",
+        "sharedRegions": [],
+        "privateRegions": ["scan area", "check-in result"],
+        "mutableSlots": ["pageTitle", "activeTab"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-card-manage",
+        "kind": "page-leaf",
+        "pageIds": ["page-card-manage"],
+        "output": "pages/card-manage.html",
+        "sharedRegions": [],
+        "privateRegions": ["card type list", "card type detail card"],
+        "mutableSlots": ["pageTitle", "activeTab"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-store-settings",
+        "kind": "page-leaf",
+        "pageIds": ["page-store-settings"],
+        "output": "pages/store-settings.html",
+        "sharedRegions": [],
+        "privateRegions": ["store info form", "employee management", "service items"],
+        "mutableSlots": ["pageTitle", "activeTab"],
+        "status": "planned",
+        "children": []
+      }
+    ]
+  }
+}
